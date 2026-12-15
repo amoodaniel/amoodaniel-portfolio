@@ -68,7 +68,7 @@ const Index = () => {
         {/* Org strip — infinite marquee with masked edges */}
         <section className="border-y border-line py-6" aria-label="Organizations I have built with">
           <div className="container flex items-center gap-8">
-            <span className="type-meta text-muted-foreground shrink-0">Built with</span>
+            <span className="type-meta text-muted-foreground shrink-0">WORKED WITH</span>
             <div
               className="overflow-hidden flex-1 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
               aria-hidden="true"
