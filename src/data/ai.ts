@@ -57,7 +57,7 @@ export const aiHero = {
 export const freeGuide = {
   title: 'Your first AI phone video',
   description:
-    'A 13 page step by step guide to making a realistic 15 second video of a person who does not exist, with sound. It includes the exact prompts I used, a cost breakdown and a fix list. A prompts file comes with it.',
+    'A 13 page step by step guide to making a realistic 15 second video of a young Nigerian male, with sound. It includes the exact prompts I used, a cost breakdown and a fix list. A prompts file comes with it.',
   cover: '/lovable-uploads/ai-free-guide-cover.jpg',
   coverAlt: 'Cover of the free guide, How to make an AI video that looks like a real phone video',
   pdfUrl: '/downloads/ai-free-guide-first-video.pdf',
