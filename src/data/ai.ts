@@ -51,7 +51,7 @@ export const paidGuideUrl = '';
 export const aiHero = {
   kicker: 'AI',
   headline: 'AI videos that look real.',
-  sub: 'Guides, prompts and videos from my experiments with Claude and Higgsfield. Nigerian stories, shot like a phone video, with nobody real in them.',
+  sub: 'Guides, prompts and videos from my experiments with Claude and Higgsfield. African stories, shot like a phone video, with realistic AI-made characters.',
 };
 
 export const freeGuide = {
