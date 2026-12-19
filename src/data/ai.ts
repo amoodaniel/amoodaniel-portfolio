@@ -67,7 +67,7 @@ export const freeGuide = {
 export const paidGuide = {
   title: 'The Dinner Scene',
   description:
-    'The advanced step-by-step guide. How to make a group scene with four people, a moving camera and a bill that nobody wants to open. It covers the full prompt, timing, the mistakes AI makes with glasses, paper and mouths, three cheap ways to fix them, a continuity checklist and story ideas.',
+    'The advanced step-by-step guide. How to make an ultra realisitc group scene with four people, a moving camera and a bill that nobody wants to open. It covers the full prompt, timing, the mistakes AI makes, three cheap ways to fix them, a continuity checklist and story ideas.',
   cover: '/lovable-uploads/ai-paid-guide-cover.jpg',
   coverAlt: 'Cover of the paid guide, The Dinner Scene',
 };
