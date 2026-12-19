@@ -37,9 +37,9 @@ const About = () => {
               </div>
               <Reveal delay={600}>
                 <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
-                  <a href={aboutIntro.cvUrl} className="btn-secondary" download>
+                  <button type="button" className="btn-secondary cursor-not-allowed opacity-50" disabled>
                     Download CV
-                  </a>
+                  </button>
                   <a
                     href={site.bookCallUrl}
                     target="_blank"
