@@ -114,7 +114,7 @@ const Ai = () => {
               <p className="type-meta text-muted-foreground">{aiHero.kicker}</p>
             </Reveal>
             <Reveal delay={150}>
-              <h1 id="ai-heading" className="type-display mt-8 max-w-3xl">
+              <h1 id="ai-heading" className="type-display mt-8 max-w-3xl [text-wrap:balance]">
                 {aiHero.headline}
               </h1>
             </Reveal>
@@ -140,7 +140,7 @@ const Ai = () => {
                 </h2>
               </Reveal>
               <Reveal delay={300}>
-                <p className="mt-6 text-muted-foreground type-body-lg text-justify">
+                <p className="mt-6 text-muted-foreground type-body-lg text-left sm:text-justify">
                   {freeGuide.description}
                 </p>
               </Reveal>
@@ -168,7 +168,7 @@ const Ai = () => {
                 </h2>
               </Reveal>
               <Reveal delay={300}>
-                <p className="mt-6 text-muted-foreground type-body-lg text-justify">
+                <p className="mt-6 text-muted-foreground type-body-lg text-left sm:text-justify">
                   {paidGuide.description}
                 </p>
               </Reveal>
@@ -282,9 +282,9 @@ const Ai = () => {
             event.preventDefault();
             (event.currentTarget as HTMLElement).focus();
           }}
-          className="w-full sm:max-w-md overflow-y-auto bg-ink border-line p-6 sm:p-8 shadow-none outline-none"
+          className="h-[100dvh] max-h-[100dvh] w-full min-w-0 overflow-y-auto overscroll-contain bg-ink border-line p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:max-w-md sm:p-8 sm:pb-[max(2rem,env(safe-area-inset-bottom))] shadow-none outline-none max-md:[&>button:last-child]:h-11 max-md:[&>button:last-child]:w-11 max-md:[&>button:last-child]:flex max-md:[&>button:last-child]:items-center max-md:[&>button:last-child]:justify-center"
         >
-          <SheetHeader className="text-left space-y-3 pr-8">
+          <SheetHeader className="text-left space-y-3 pr-8 max-md:pr-14">
             <SheetTitle className="font-display font-bold tracking-[-0.01em] text-[26px] leading-8 text-paper">Unlock the free guide</SheetTitle>
             <SheetDescription className="text-base text-muted-foreground">
               Two steps, once. Then the download is yours on this device.
@@ -297,7 +297,7 @@ const Ai = () => {
                 <TabsTrigger
                   key={key}
                   value={key}
-                  className="whitespace-normal rounded-sm px-3 py-2 text-center text-sm text-muted-foreground data-[state=active]:bg-paper data-[state=active]:text-ink data-[state=active]:shadow-none"
+                  className="min-w-0 min-h-11 whitespace-normal rounded-sm px-2 sm:px-3 py-2 text-center text-sm text-muted-foreground data-[state=active]:bg-paper data-[state=active]:text-ink data-[state=active]:shadow-none"
                 >
                   {unlockPlatforms[key].choiceLabel}
                 </TabsTrigger>
@@ -332,7 +332,7 @@ const Ai = () => {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-8">
+            <form onSubmit={handleSubmit} noValidate className="mt-8 min-w-0">
               <div className="border-t border-line py-6">
                 <p className="type-meta text-muted-foreground">Step 1</p>
                 <h3 className="type-h3 mt-3 text-paper">
@@ -384,10 +384,10 @@ const Ai = () => {
                   placeholder={platform.placeholder}
                   aria-describedby={error ? 'ai-post-link-help ai-post-link-error' : 'ai-post-link-help'}
                   aria-invalid={error ? true : undefined}
-                  className="mt-5 w-full rounded-md border border-line bg-surface px-4 py-3 text-base text-paper placeholder:text-muted-foreground/70 transition-colors duration-200 hover:border-[#3a3a3a] focus:border-paper focus:outline-none"
+                  className="mt-5 w-full min-w-0 text-ellipsis rounded-md border border-line bg-surface px-4 py-3 text-base text-paper placeholder:text-muted-foreground/70 transition-colors duration-200 hover:border-[#3a3a3a] focus:border-paper focus:outline-none"
                 />
                 {error && (
-                  <p id="ai-post-link-error" role="alert" className="mt-3 text-sm text-destructive">
+                  <p id="ai-post-link-error" role="alert" className="mt-3 text-sm text-destructive break-words">
                     {error}
                   </p>
                 )}

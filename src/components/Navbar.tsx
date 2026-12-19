@@ -51,7 +51,7 @@ const Navbar = () => {
       <div className="container flex items-center justify-between h-16 md:h-[72px]">
         <Link
           to="/"
-          className="font-display font-bold tracking-[-0.02em] text-lg text-paper"
+          className="inline-flex min-h-11 items-center font-display font-bold tracking-[-0.02em] text-lg text-paper"
           onClick={() => setIsOpen(false)}
         >
           {(() => {
@@ -88,7 +88,7 @@ const Navbar = () => {
         {/* Mobile trigger */}
         <button
           type="button"
-          className="md:hidden text-paper p-2 -mr-2"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center text-paper -mr-2"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -99,7 +99,7 @@ const Navbar = () => {
 
       {/* Mobile full-screen overlay */}
       {isOpen && (
-        <div className="md:hidden fixed inset-0 top-16 bg-ink z-40 flex flex-col">
+        <div className="md:hidden fixed inset-0 top-16 bg-ink z-40 flex flex-col overflow-y-auto pb-[env(safe-area-inset-bottom)]">
           <nav className="container flex flex-col gap-2 pt-8" aria-label="Primary mobile">
             {navLinks.map((link) => (
               <NavLink
