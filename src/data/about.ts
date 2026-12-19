@@ -27,7 +27,7 @@ export const timeline: TimelineEntry[] = [
     years: '2024 — now',
     org: 'IsraAID',
     orgUrl: 'https://www.israaid.org/',
-    role: 'Digital Information Officer',
+    role: 'Consultant',
     description:
       'Digital tools for field operations. Lead developer of the WhatsApp reporting system for GBV outreach in South Sudan — from field research to deployment and training.',
     tags: ['Python', 'Turn.io', 'Streamlit', 'Airtable', 'Twilio'],
