@@ -46,7 +46,7 @@ export const unlockPlatforms: Record<AiSource, AiUnlockPlatform> = {
 
 /* Selar link for the paid guide. While this is an empty string the page shows
    a disabled "Coming soon" button instead of "Get it on Selar". */
-export const paidGuideUrl = '';
+export const paidGuideUrl = 'https://selar.com/w939377347';
 
 export const aiHero = {
   kicker: 'AI',
