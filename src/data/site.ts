@@ -27,12 +27,10 @@ export const writingPlatforms = {
 import unhcrLogo from '@/assets/logos/unhcr.png.asset.json';
 import gpcLogo from '@/assets/logos/gpc.png.asset.json';
 import elrhaLogo from '@/assets/logos/elrha.webp.asset.json';
-import israaidLogo from '@/assets/logos/israaid.png.asset.json';
 import secondtreeLogo from '@/assets/logos/secondtree.png.asset.json';
 
 export const orgs: { name: string; domain: string; logo?: string; className?: string }[] = [
   { name: 'UNHCR', domain: 'unhcr.org', logo: unhcrLogo.url, className: 'h-16' },
-  { name: 'IsraAID', domain: 'israaid.org', logo: israaidLogo.url },
   { name: 'Global Protection Cluster', domain: 'globalprotectioncluster.org', logo: gpcLogo.url },
   { name: 'Second Tree', domain: 'secondtree.org', logo: secondtreeLogo.url },
   { name: 'Elrha', domain: 'elrha.org', logo: elrhaLogo.url },
@@ -56,26 +54,4 @@ export const whatIDo = [
   },
 ];
 
-export const homeMetrics = [
-  {
-    value: '+90%',
-    countTo: 90,
-    prefix: '+',
-    suffix: '%',
-    caption:
-      'more GBV disclosures recorded vs. paper-based reporting, first deployment phase',
-  },
-  {
-    value: '7,080',
-    countTo: 7080,
-    caption: 'beneficiaries reached through the WhatsApp reporting system in South Sudan',
-  },
-  {
-    value: 'AP News',
-    caption: 'international coverage of my work —',
-    link: {
-      label: 'read the story →',
-      url: 'https://apnews.com/article/technology-gender-based-violence-south-sudan-sexual-assault-981be393459e5c0724e1dc1793e4d0e6',
-    },
-  },
-];
+export const homeMetrics = [];

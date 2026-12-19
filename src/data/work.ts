@@ -27,44 +27,8 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: 'anenasawa',
-    number: '01',
-    meta: 'ISRAAID · SOUTH SUDAN · 2024–PRESENT',
-    title: 'WhatsApp reporting system — case reporting for GBV outreach workers',
-    tags: ['Chatbot', 'Python', 'Streamlit', 'Airtable', 'Funded by Elrha'],
-    columns: [
-      {
-        label: 'The problem',
-        body: 'The first, most time-sensitive steps of GBV case identification run on paper — slow, hard to supervise, and vulnerable to privacy breaches and data loss. Existing digital tools target later phases of case management, leaving frontline reporting disconnected in exactly the places with the worst connectivity.',
-      },
-      {
-        label: 'What I built',
-        body: 'A WhatsApp bot that guides outreach workers through structured flows for activity reporting and sensitive disclosures, designed for low digital literacy and unreliable networks — plus a supervisor dashboard that tracks every case from disclosure to referral in real time. Field-tested and iterated directly with outreach teams.',
-      },
-      {
-        label: 'What changed',
-        body: 'Disclosures rose more than 90% over paper-based reporting in the first deployment phase. Case managers gained full visibility of status and assignments, and outreach workers spend their time with survivors instead of on paperwork.',
-      },
-    ],
-    metrics: [
-      { value: '+90%', countTo: 90, prefix: '+', suffix: '%', caption: 'disclosures vs. paper-based reporting' },
-      { value: '7,080', countTo: 7080, caption: 'beneficiaries — 880 direct, 6,200 indirect' },
-      { value: 'Real-time', caption: 'case tracking from disclosure to referral' },
-    ],
-    press: [
-      {
-        label: 'AP News — Technology helps combat GBV in crisis regions →',
-        url: 'https://apnews.com/article/technology-gender-based-violence-south-sudan-sexual-assault-981be393459e5c0724e1dc1793e4d0e6',
-      },
-      {
-        label: 'Elrha — project profile →',
-        url: 'https://www.elrha.org/projects/anenasawa-gbv-sms-bot-for-community-outreach-workers',
-      },
-    ],
-  },
-  {
     id: 'maji-monitor',
-    number: '02',
+    number: '01',
     meta: 'TURKANA WEST, KENYA · IN DEVELOPMENT',
     title: 'Community water reporting system — community-triggered water infrastructure reporting',
     tags: ['WASH', 'AI voice', 'Field reporting'],
@@ -89,17 +53,8 @@ export const caseStudies: CaseStudy[] = [
 /* Home page "Selected work" cards — whole card is the link, metric is mandatory. */
 export const selectedWork = [
   {
-    id: 'anenasawa',
-    label: '01 — ISRAAID · SOUTH SUDAN',
-    title: 'WhatsApp reporting system — case reporting for GBV outreach',
-    description:
-      'Structured disclosure flows for frontline workers in low-connectivity settings, with a real-time case dashboard for supervisors.',
-    metric: { value: '+90%', caption: 'disclosures vs. paper-based reporting' },
-    tags: ['Chatbot', 'Python', 'Case management'],
-  },
-  {
     id: 'maji-monitor',
-    label: '02 — TURKANA WEST, KENYA · IN DEVELOPMENT',
+    label: '01 — TURKANA WEST, KENYA · IN DEVELOPMENT',
     title: 'Community water reporting system — reporting water access issues in real time',
     description:
       'A community reporting system that moves water-point maintenance from NGO-dependent rounds to citizen-triggered response.',

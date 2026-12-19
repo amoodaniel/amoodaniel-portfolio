@@ -24,15 +24,6 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
-    years: '2024 — now',
-    org: 'IsraAID',
-    orgUrl: 'https://www.israaid.org/',
-    role: 'Consultant',
-    description:
-      'Digital tools for field operations. Lead developer of the WhatsApp reporting system for GBV outreach in South Sudan — from field research to deployment and training.',
-    tags: ['Python', 'Turn.io', 'Streamlit', 'Airtable', 'Twilio'],
-  },
-  {
     years: '2023 — 24',
     org: 'UNHCR — Geneva',
     orgUrl: 'https://www.unhcr.org/',
@@ -95,10 +86,6 @@ export const credentials: { label: string; body: string; url?: string; urlLabel?
     label: 'Education',
     /* TODO(daniel): degree, institution, year — from your CV */
     body: 'B.Sc., Covenant University.',
-  },
-  {
-    label: 'In the press',
-    body: 'The WhatsApp reporting system covered by AP News and profiled by Elrha.',
   },
   {
     label: 'Volunteering',

@@ -54,7 +54,7 @@ const App = () => {
             {/* Old project URLs now live on the Work page */}
             <Route
               path="/archive/gbv-project-2024"
-              element={<Navigate to="/work#anenasawa" replace />}
+              element={<Navigate to="/work" replace />}
             />
             <Route path="/maji-monitor" element={<Navigate to="/work#maji-monitor" replace />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

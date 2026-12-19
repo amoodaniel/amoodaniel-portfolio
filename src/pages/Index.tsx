@@ -3,11 +3,10 @@ import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';
-import CountUp from '@/components/CountUp';
 import WorkCard from '@/components/WorkCard';
 import BlogRow from '@/components/BlogRow';
 import Seo from '@/components/Seo';
-import { site, orgs, whatIDo, homeMetrics } from '@/data/site';
+import { site, orgs, whatIDo } from '@/data/site';
 import { selectedWork } from '@/data/work';
 import { getAllPosts } from '@/lib/blog';
 
@@ -94,39 +93,6 @@ const Index = () => {
               </div>
             </div>
             <span className="sr-only">{orgs.map((o) => o.name).join(', ')}</span>
-          </div>
-        </section>
-
-        {/* Metrics */}
-        <section className="section !pt-16 !pb-16" aria-label="Impact metrics">
-          <div className="container grid md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-line">
-            {homeMetrics.map((metric, i) => (
-              <Reveal key={metric.value} delay={i * 150} className="md:px-10 md:first:pl-0 md:last:pr-0">
-                <p className="font-display font-bold text-[40px] md:text-[48px] leading-none tracking-[-0.02em]">
-                  {metric.countTo ? (
-                    <CountUp to={metric.countTo} prefix={metric.prefix} suffix={metric.suffix} />
-                  ) : (
-                    metric.value
-                  )}
-                </p>
-                <p className="mt-3 text-sm text-muted-foreground max-w-xs">
-                  {metric.caption}
-                  {metric.link && (
-                    <>
-                      {' '}
-                      <a
-                        href={metric.link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-signal"
-                      >
-                        {metric.link.label}
-                      </a>
-                    </>
-                  )}
-                </p>
-              </Reveal>
-            ))}
           </div>
         </section>
 

@@ -15,7 +15,8 @@ export interface BlogPost {
   body: string;
 }
 
-const files = import.meta.glob('../content/blog/*.md', {
+// Keep the organisation-related field note out of all lists and direct article lookup.
+const files = import.meta.glob(['../content/blog/*.md', '!../content/blog/a-trip-at-knight-visiting-south-sudan.md'], {
   eager: true,
   query: '?raw',
   import: 'default',
