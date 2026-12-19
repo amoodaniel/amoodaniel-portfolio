@@ -16,20 +16,26 @@ export type Database = {
     Tables: {
       ai_downloads: {
         Row: {
+          country: string
           created_at: string
+          device: string
           file_key: string
           id: string
           source: string
         }
         ComputedFields: never
         Insert: {
+          country?: string
           created_at?: string
+          device?: string
           file_key: string
           id?: string
           source: string
         }
         Update: {
+          country?: string
           created_at?: string
+          device?: string
           file_key?: string
           id?: string
           source?: string
@@ -46,7 +52,7 @@ export type Database = {
         Returns: Json
       }
       record_ai_download: {
-        Args: { p_file: string; p_source: string }
+        Args: { p_device?: string; p_file: string; p_source: string }
         Returns: undefined
       }
     }

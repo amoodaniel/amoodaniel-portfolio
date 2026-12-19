@@ -3,8 +3,10 @@ import type { AiSource } from '@/data/ai';
 
 /* Anonymous download counting for the free guide on /ai.
 
-   Only the file key, the chosen platform and a timestamp are stored. No IP
-   address, user agent, pasted link or other personal data is sent or kept.
+   Only the file key, chosen platform, coarse device type and a timestamp are
+   sent or stored. Country is derived from request headers by the database,
+   never supplied by the browser. No IP address, user agent, pasted link or
+   other personal data is sent or kept.
 
    This is a rough guard and the counts are approximate. Each browser counts
    one download per file per 60 seconds here, and the database function also
@@ -12,11 +14,14 @@ import type { AiSource } from '@/data/ai';
    person, and clearing storage resets the browser limit. */
 
 export type AiDownloadFile = 'free-guide-pdf' | 'free-guide-prompts';
+export type AiDownloadDevice = 'phone' | 'computer';
 
 export interface AiDownloadCounts {
   total: number;
   byFile: Record<AiDownloadFile, number>;
   bySource: Record<AiSource, number>;
+  byCountry: Record<string, number>;
+  byDevice: Record<AiDownloadDevice, number>;
 }
 
 export const AI_DOWNLOAD_THROTTLE_KEY = 'amoo_ai_download_last';
@@ -51,6 +56,15 @@ function writeLastCounted(file: AiDownloadFile, time: number): void {
   }
 }
 
+/* A coarse viewport classification only. No user agent is read or sent. */
+export function getAiDownloadDevice(): AiDownloadDevice {
+  try {
+    return window.innerWidth < 768 ? 'phone' : 'computer';
+  } catch {
+    return 'computer';
+  }
+}
+
 /* Fire and forget. It never throws, never returns a promise to wait on and
    never shows anything to the visitor, so the download itself is not blocked
    or delayed when the call fails or the network is offline. */
@@ -60,7 +74,13 @@ export function recordAiDownload(file: AiDownloadFile, source: AiSource): void {
     const last = readLastCounted(file);
     if (now >= last && now - last < AI_DOWNLOAD_THROTTLE_MS) return;
     writeLastCounted(file, now);
-    void Promise.resolve(supabase.rpc('record_ai_download', { p_file: file, p_source: source })).then(
+    void Promise.resolve(
+      supabase.rpc('record_ai_download', {
+        p_file: file,
+        p_source: source,
+        p_device: getAiDownloadDevice(),
+      }),
+    ).then(
       () => undefined,
       () => undefined,
     );
@@ -70,6 +90,15 @@ export function recordAiDownload(file: AiDownloadFile, source: AiSource): void {
 }
 
 const toCount = (value: unknown): number => (typeof value === 'number' && value >= 0 ? value : 0);
+
+const toCountryCounts = (value: unknown): Record<string, number> => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([country]) => country === 'unknown' || /^[A-Z]{2}$/.test(country))
+      .map(([country, count]) => [country, toCount(count)]),
+  );
+};
 
 /* Totals only. Not shown anywhere on the page yet. Returns null on failure. */
 export async function getAiDownloadCounts(): Promise<AiDownloadCounts | null> {
@@ -86,6 +115,11 @@ export async function getAiDownloadCounts(): Promise<AiDownloadCounts | null> {
       bySource: {
         x: toCount(counts.by_source?.x),
         instagram: toCount(counts.by_source?.instagram),
+      },
+      byCountry: toCountryCounts(counts.by_country),
+      byDevice: {
+        phone: toCount(counts.by_device?.phone),
+        computer: toCount(counts.by_device?.computer),
       },
     };
   } catch {

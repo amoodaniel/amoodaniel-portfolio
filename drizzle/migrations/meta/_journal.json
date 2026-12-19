@@ -8,6 +8,13 @@
       "when": 1797686476951,
       "tag": "0000_create_ai_downloads",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797686756747,
+      "tag": "0001_add_ai_download_country_device",
+      "breakpoints": true
     }
   ]
 }

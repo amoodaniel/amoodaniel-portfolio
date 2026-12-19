@@ -38,8 +38,8 @@ import { recordAiDownload } from '@/lib/ai-downloads';
 
 /* Home for AI guides, prompts and videos.
 
-   Following on either platform is an honour system. There is no backend, and
-   the site cannot verify a follow on X or Instagram: step 1 is marked done as
+   Following on either platform is an honour system. The site cannot verify a
+   follow on X or Instagram: step 1 is marked done as
    soon as the Follow button is clicked, and step 2 only checks the link shape.
    See src/lib/ai-unlock.ts. */
 
@@ -309,8 +309,9 @@ const Ai = () => {
             <div className="mt-8 border-t border-line pt-6">
               <p className="type-meta text-muted-foreground">Step 3</p>
               <h3 className="type-h3 mt-3 text-paper">Download</h3>
-              {/* Each click is counted anonymously (file and platform only). The
-                  call is fire and forget, so it never blocks the download. */}
+              {/* Each click is counted anonymously by file, platform and coarse
+                  device type. Country is derived on the server. The call is
+                  fire and forget, so it never blocks the download. */}
               <div className="mt-6 flex flex-col gap-4">
                 <a
                   href={freeGuide.pdfUrl}

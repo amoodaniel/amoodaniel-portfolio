@@ -55,6 +55,9 @@ const Privacy = () => {
                   <li>Operating system</li>
                   <li>Website usage data and analytics</li>
                 </ul>
+                <p className="text-gray-700 mb-4">
+                  The AI guide page counts downloads anonymously by file, platform, country and device type, without storing IP addresses or any personal data.
+                </p>
               </section>
 
               <section className="mb-8">
