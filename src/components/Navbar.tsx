@@ -10,6 +10,7 @@ import { site } from '@/data/site';
 
 const navLinks = [
   { title: 'Work', href: '/work' },
+  { title: 'AI', href: '/ai' },
   { title: 'Blog', href: '/blog' },
   { title: 'About', href: '/about' },
 ];

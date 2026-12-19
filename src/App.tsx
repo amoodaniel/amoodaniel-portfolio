@@ -12,6 +12,7 @@ import Privacy from "./pages/Privacy";
 import ChatbotOffer from "./pages/ChatbotOffer";
 import Blog from "./pages/Blog";
 import BlogArticle from "./pages/BlogArticle";
+import Ai from "./pages/Ai";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,9 @@ const App = () => {
             <Route path="/about" element={<About />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogArticle />} />
+            {/* Exact uppercase /AI redirects first; /ai itself matches any other casing. */}
+            <Route path="/AI" caseSensitive element={<Navigate to="/ai" replace />} />
+            <Route path="/ai" element={<Ai />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/chatbot-offer" element={<ChatbotOffer />} />
             {/* Old project URLs now live on the Work page */}
