@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -11,6 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { site } from '@/data/site';
 import {
   aiHero,
@@ -18,40 +20,67 @@ import {
   paidGuide,
   paidGuideUrl,
   videos,
-  xHandle,
-  xProfileUrl,
+  unlockPlatforms,
   aiClosing,
   aiDisclosure,
 } from '@/data/ai';
-import { isXStatusUrl, readUnlocked, writeUnlocked } from '@/lib/ai-unlock';
+import type { AiSource } from '@/data/ai';
+import {
+  isAiSource,
+  isInstagramPostUrl,
+  isXStatusUrl,
+  readSource,
+  readUnlocked,
+  writeSource,
+  writeUnlocked,
+} from '@/lib/ai-unlock';
 
 /* Home for AI guides, prompts and videos.
 
-   The free guide "unlock" is an honour system. There is no backend, and the
-   site cannot verify a follow on X: step 1 is marked done as soon as the
-   Follow button is clicked, and step 2 only checks the shape of the link.
+   Following on either platform is an honour system. There is no backend, and
+   the site cannot verify a follow on X or Instagram: step 1 is marked done as
+   soon as the Follow button is clicked, and step 2 only checks the link shape.
    See src/lib/ai-unlock.ts. */
 
 const coverClasses = 'w-full max-w-[320px] rounded-lg border border-line object-cover aspect-[409/579]';
 
 const Ai = () => {
+  const [searchParams] = useSearchParams();
+
   /* React state is the source of truth for this visit. localStorage only
-     remembers it for next time, and may be unavailable. */
+     remembers it for next time, and may be unavailable. A recognised from
+     query parameter takes priority over the remembered platform. */
   const [unlocked, setUnlocked] = useState<boolean>(() => readUnlocked());
+  const [source, setSource] = useState<AiSource>(() => {
+    const from = searchParams.get('from');
+    return isAiSource(from) ? from : readSource() ?? 'x';
+  });
   const [open, setOpen] = useState(false);
   const [followed, setFollowed] = useState(false);
   const [link, setLink] = useState('');
   const [error, setError] = useState('');
 
+  const platform = unlockPlatforms[source];
   const canSubmit = followed && link.trim() !== '';
+
+  useEffect(() => {
+    writeSource(source);
+  }, [source]);
+
+  const handleSourceChange = (value: string) => {
+    if (!isAiSource(value) || value === source) return;
+    setSource(value);
+    setFollowed(false);
+    setLink('');
+    setError('');
+  };
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!canSubmit) return;
-    if (!isXStatusUrl(link)) {
-      setError(
-        'That does not look like a link to a post on X. Copy it from the Share menu and try again.'
-      );
+    const validLink = source === 'x' ? isXStatusUrl(link) : isInstagramPostUrl(link);
+    if (!validLink) {
+      setError(platform.invalidLinkError);
       return;
     }
     setError('');
@@ -261,6 +290,20 @@ const Ai = () => {
             </SheetDescription>
           </SheetHeader>
 
+          <Tabs value={source} onValueChange={handleSourceChange} className="mt-8">
+            <TabsList className="grid h-auto w-full grid-cols-2 rounded-md border border-line bg-surface p-1">
+              {(Object.keys(unlockPlatforms) as AiSource[]).map((key) => (
+                <TabsTrigger
+                  key={key}
+                  value={key}
+                  className="whitespace-normal rounded-sm px-3 py-2 text-center text-sm text-muted-foreground data-[state=active]:bg-paper data-[state=active]:text-ink data-[state=active]:shadow-none"
+                >
+                  {unlockPlatforms[key].choiceLabel}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+
           {unlocked ? (
             <div className="mt-8 border-t border-line pt-6">
               <p className="type-meta text-muted-foreground">Step 3</p>
@@ -278,17 +321,19 @@ const Ai = () => {
             <form onSubmit={handleSubmit} noValidate className="mt-8">
               <div className="border-t border-line py-6">
                 <p className="type-meta text-muted-foreground">Step 1</p>
-                <h3 className="type-h3 mt-3 text-paper">Follow @{xHandle} on X</h3>
+                <h3 className="type-h3 mt-3 text-paper">
+                  Follow @{platform.handle} on {platform.name}
+                </h3>
                 <div className="mt-5 flex flex-wrap items-center gap-4">
-                  {/* Honour system: clicking is all we can observe. */}
+                  {/* Honour system: clicking is all we can observe on either platform. */}
                   <a
-                    href={xProfileUrl}
+                    href={platform.profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-secondary"
                     onClick={() => setFollowed(true)}
                   >
-                    Follow on X
+                    {platform.followLabel}
                   </a>
                   <span
                     role="status"
@@ -310,8 +355,7 @@ const Ai = () => {
                   <label htmlFor="ai-post-link">Paste the link to the post that brought you here</label>
                 </h3>
                 <p id="ai-post-link-help" className="mt-3 text-sm text-muted-foreground">
-                  Go back to the post on X that led you here, tap Share, then Copy link, and paste
-                  it here.
+                  {platform.helper}
                 </p>
                 <input
                   id="ai-post-link"
@@ -323,7 +367,7 @@ const Ai = () => {
                     setLink(event.target.value);
                     if (error) setError('');
                   }}
-                  placeholder={`https://x.com/${xHandle}/status/...`}
+                  placeholder={platform.placeholder}
                   aria-describedby={error ? 'ai-post-link-help ai-post-link-error' : 'ai-post-link-help'}
                   aria-invalid={error ? true : undefined}
                   className="mt-5 w-full rounded-md border border-line bg-surface px-4 py-3 text-base text-paper placeholder:text-muted-foreground/70 transition-colors duration-200 hover:border-[#3a3a3a] focus:border-paper focus:outline-none"

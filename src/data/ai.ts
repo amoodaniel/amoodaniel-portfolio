@@ -2,6 +2,47 @@
 
 export const xHandle = 'amoodaniel_';
 export const xProfileUrl = 'https://x.com/amoodaniel_';
+export const instagramHandle = 'amoodaniel_';
+export const instagramProfileUrl = 'https://www.instagram.com/amoodaniel_/';
+
+export type AiSource = 'x' | 'instagram';
+
+export interface AiUnlockPlatform {
+  name: string;
+  choiceLabel: string;
+  followLabel: string;
+  handle: string;
+  profileUrl: string;
+  helper: string;
+  placeholder: string;
+  invalidLinkError: string;
+}
+
+export const unlockPlatforms: Record<AiSource, AiUnlockPlatform> = {
+  x: {
+    name: 'X',
+    choiceLabel: 'I came from X',
+    followLabel: 'Follow on X',
+    handle: xHandle,
+    profileUrl: xProfileUrl,
+    helper: 'Go back to the post on X that led you here, tap Share, then Copy link, and paste it here.',
+    placeholder: `https://x.com/${xHandle}/status/...`,
+    invalidLinkError:
+      'That does not look like a link to a post on X. Copy it from the Share menu and try again.',
+  },
+  instagram: {
+    name: 'Instagram',
+    choiceLabel: 'I came from Instagram',
+    followLabel: 'Follow on Instagram',
+    handle: instagramHandle,
+    profileUrl: instagramProfileUrl,
+    helper:
+      'Go back to the post on Instagram that led you here, tap the paper plane or the three dots, then Copy link, and paste it here.',
+    placeholder: 'https://www.instagram.com/p/...',
+    invalidLinkError:
+      'That does not look like a link to a post on Instagram. Copy it from the Share menu and try again.',
+  },
+};
 
 /* Selar link for the paid guide. While this is an empty string the page shows
    a disabled "Coming soon" button instead of "Get it on Selar". */
