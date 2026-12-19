@@ -14,13 +14,41 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      ai_downloads: {
+        Row: {
+          created_at: string
+          file_key: string
+          id: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          file_key: string
+          id?: string
+          source: string
+        }
+        Update: {
+          created_at?: string
+          file_key?: string
+          id?: string
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_ai_download_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      record_ai_download: {
+        Args: { p_file: string; p_source: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

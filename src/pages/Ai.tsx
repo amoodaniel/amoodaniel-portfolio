@@ -34,6 +34,7 @@ import {
   writeSource,
   writeUnlocked,
 } from '@/lib/ai-unlock';
+import { recordAiDownload } from '@/lib/ai-downloads';
 
 /* Home for AI guides, prompts and videos.
 
@@ -308,11 +309,23 @@ const Ai = () => {
             <div className="mt-8 border-t border-line pt-6">
               <p className="type-meta text-muted-foreground">Step 3</p>
               <h3 className="type-h3 mt-3 text-paper">Download</h3>
+              {/* Each click is counted anonymously (file and platform only). The
+                  call is fire and forget, so it never blocks the download. */}
               <div className="mt-6 flex flex-col gap-4">
-                <a href={freeGuide.pdfUrl} download className="btn-primary w-full">
+                <a
+                  href={freeGuide.pdfUrl}
+                  download
+                  className="btn-primary w-full"
+                  onClick={() => recordAiDownload('free-guide-pdf', source)}
+                >
                   Download the PDF guide
                 </a>
-                <a href={freeGuide.promptsUrl} download className="btn-secondary w-full">
+                <a
+                  href={freeGuide.promptsUrl}
+                  download
+                  className="btn-secondary w-full"
+                  onClick={() => recordAiDownload('free-guide-prompts', source)}
+                >
                   Download the prompts file
                 </a>
               </div>
