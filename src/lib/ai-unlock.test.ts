@@ -11,38 +11,107 @@ import {
 } from './ai-unlock';
 
 describe('isXStatusUrl', () => {
-  it('accepts links to posts on x.com and twitter.com', () => {
-    expect(isXStatusUrl('https://x.com/amoodaniel_/status/2133942513169789263')).toBe(true);
-    expect(isXStatusUrl('https://twitter.com/someone/status/123')).toBe(true);
-    expect(isXStatusUrl('http://www.x.com/a_b1/status/9?s=20')).toBe(true);
-    expect(isXStatusUrl('  https://x.com/amoodaniel_/status/1  ')).toBe(true);
+  const validLinks = [
+    'https://x.com/amoodaniel_/status/2133942513169789263',
+    'http://www.x.com/a_b1/status/1234567890?s=20',
+    'https://twitter.com/someone/status/1234567890',
+    'http://www.twitter.com/user_name/status/1234567890123456789012345',
+    'https://mobile.twitter.com/someone/status/1234567890',
+    'https://x.com/i/status/1234567890',
+    'https://x.com/i/web/status/1234567890',
+    'https://x.com/amoodaniel_/status/1234567890/',
+    'https://x.com/amoodaniel_/status/1234567890/photo/1',
+    'https://x.com/amoodaniel_/status/1234567890/video/1/',
+    'https://x.com/amoodaniel_/status/1234567890?s=20&t=abc#conversation',
+    'https://x.com/amoodaniel_/status/1234567890#conversation',
+    '  https://x.com/amoodaniel_/status/1234567890  ',
+    'https://x.com/abcdefghijklmno/status/1234567890',
+    'https://twitter.com/i/web/status/1234567890/video/1?s=20#reply',
+  ];
+
+  it.each(validLinks)('accepts a complete valid X post link: %s', (link) => {
+    expect(isXStatusUrl(link)).toBe(true);
   });
 
-  it('rejects anything that is not a post link', () => {
-    expect(isXStatusUrl('https://x.com/amoodaniel_')).toBe(false);
-    expect(isXStatusUrl('https://x.com/amoodaniel_/status/')).toBe(false);
-    expect(isXStatusUrl('x.com/amoodaniel_/status/123')).toBe(false);
-    expect(isXStatusUrl('https://example.com/amoodaniel_/status/123')).toBe(false);
-    expect(isXStatusUrl('https://notx.com/a/status/123')).toBe(false);
-    expect(isXStatusUrl('hello')).toBe(false);
+  const invalidLinks = [
+    'https://x.com/amoodaniel_',
+    'https://x.com/home',
+    'https://x.com/search?q=ai',
+    'https://x.com/hashtag/ai',
+    'https://x.com/amoodaniel_/status/',
+    'x.com/amoodaniel_/status/1234567890',
+    'https://example.com/amoodaniel_/status/1234567890',
+    'https://x.com.evil.com/amoodaniel_/status/1234567890',
+    'https://notx.com/amoodaniel_/status/1234567890',
+    'https://x.com/amoodaniel_/status/123456789',
+    'https://x.com/amoodaniel_/status/12345678901234567890123456',
+    'https://x.com/abcdefghijklmnop/status/1234567890',
+    'https://x.com/not-valid/status/1234567890',
+    'https://x.com/amoodaniel_/status/1234567890/photo/2',
+    'https://x.com/amoodaniel_/status/1234567890/photo/1/extra',
+    'https://x.com/amoodaniel_/status/1234567890/extra',
+    'seehttps://x.com/amoodaniel_/status/1234567890',
+    'https://x.com/amoodaniel_/status/1234567890junk',
+    'https://x.com/amoodaniel_/status/1234567890?s=20 junk',
+    'https://www.instagram.com/p/ABC123',
+    'hello',
+  ];
+
+  it.each(invalidLinks)('rejects an invalid X post link: %s', (link) => {
+    expect(isXStatusUrl(link)).toBe(false);
   });
 });
 
 describe('isInstagramPostUrl', () => {
-  it('accepts Instagram post, reel and tv links', () => {
-    expect(isInstagramPostUrl('https://www.instagram.com/p/ABC_123-xyz/')).toBe(true);
-    expect(isInstagramPostUrl('https://instagram.com/reel/ABC123?igsh=abc')).toBe(true);
-    expect(isInstagramPostUrl('http://www.instagram.com/reels/a-b_c')).toBe(true);
-    expect(isInstagramPostUrl('  https://instagram.com/tv/ABC123  ')).toBe(true);
+  const validLinks = [
+    'https://www.instagram.com/p/ABC_123-xyz/',
+    'https://instagram.com/reel/ABC123?igsh=abc',
+    'http://www.instagram.com/reels/a-b_c',
+    'https://instagram.com/tv/ABC123#comments',
+    'https://instagram.com/amoodaniel_/p/ABC123',
+    'https://www.instagram.com/amoo.daniel_/reel/ABC123/',
+    'https://instagram.com/share/p/ABC123',
+    'https://instagram.com/share/reel/ABC123?igsh=abc',
+    'https://instagram.com/share/ABC123',
+    'https://instagram.com/p/ABCDE',
+    'https://instagram.com/p/ABCDEFGHIJKLMNOPQRSTUVWXYZ1234',
+    'https://instagram.com/abcdefghijklmnopqrstuvwxyz1234/p/ABC123',
+    'https://instagram.com/reel/ABC123?igsh=abc&utm_source=share#comments',
+    '  https://instagram.com/tv/ABC123  ',
+    'http://instagram.com/share/ABC123/',
+  ];
+
+  it.each(validLinks)('accepts a complete valid Instagram post link: %s', (link) => {
+    expect(isInstagramPostUrl(link)).toBe(true);
   });
 
-  it('rejects anything that is not an Instagram post link', () => {
-    expect(isInstagramPostUrl('https://www.instagram.com/amoodaniel_/')).toBe(false);
-    expect(isInstagramPostUrl('https://www.instagram.com/p/')).toBe(false);
-    expect(isInstagramPostUrl('instagram.com/p/ABC123')).toBe(false);
-    expect(isInstagramPostUrl('https://example.com/p/ABC123')).toBe(false);
-    expect(isInstagramPostUrl('https://notinstagram.com/p/ABC123')).toBe(false);
-    expect(isInstagramPostUrl('https://www.instagram.com/status/ABC123')).toBe(false);
+  const invalidLinks = [
+    'https://www.instagram.com/amoodaniel_/',
+    'https://www.instagram.com/explore/',
+    'https://www.instagram.com/stories/amoodaniel_/1234567890/',
+    'https://www.instagram.com/accounts/login/',
+    'https://www.instagram.com/p/',
+    'instagram.com/p/ABC123',
+    'https://example.com/p/ABC123',
+    'https://instagram.com.evil.com/p/ABC123',
+    'https://notinstagram.com/p/ABC123',
+    'https://www.instagram.com/status/ABC123',
+    'https://instagram.com/p/ABCD',
+    'https://instagram.com/p/ABCDEFGHIJKLMNOPQRSTUVWXYZ12345',
+    'https://instagram.com/abcdefghijklmnopqrstuvwxyz12345/p/ABC123',
+    'https://instagram.com/p/ABC123/extra',
+    'https://instagram.com/p/ABC123/photo/1',
+    'https://instagram.com/amoodaniel_/reels/ABC123',
+    'https://instagram.com/share/reels/ABC123',
+    'seehttps://instagram.com/p/ABC123',
+    'https://instagram.com/p/ABC123junk!',
+    'https://instagram.com/p/ABC123?igsh=abc junk',
+    'https://x.com/amoodaniel_/status/1234567890',
+    'hello',
+  ];
+
+  it.each(invalidLinks)('rejects an invalid Instagram post link: %s', (link) => {
+    expect(isInstagramPostUrl(link)).toBe(false);
   });
 });
 

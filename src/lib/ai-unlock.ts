@@ -5,14 +5,16 @@ import type { AiSource } from '@/data/ai';
    Honesty note: following on either platform is an honour system, not real
    gating. The site has no backend and cannot verify a follow on X or
    Instagram, or that the pasted post is the one that sent the person here.
+   The link check covers format only. The site cannot verify that the post
+   exists or that it is the one that led the visitor here.
    Step 1 is marked done when the Follow button is clicked, and step 2 only
    checks the shape of the link. The files sit in public/downloads. */
 
 export const AI_UNLOCK_KEY = 'amoo_ai_unlocked';
 export const AI_SOURCE_KEY = 'amoo_ai_source';
 
-const X_STATUS_URL = /^https?:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/;
-const INSTAGRAM_POST_URL = /^https?:\/\/(www\.)?instagram\.com\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+/;
+const X_STATUS_URL = /^https?:\/\/(?:x\.com|www\.x\.com|twitter\.com|www\.twitter\.com|mobile\.twitter\.com)\/(?:[A-Za-z0-9_]{1,15}\/status|i\/status|i\/web\/status)\/[0-9]{10,25}(?:\/(?:photo|video)\/1)?\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/;
+const INSTAGRAM_POST_URL = /^https?:\/\/(?:instagram\.com|www\.instagram\.com)\/(?:(?:p|reel|reels|tv)\/[A-Za-z0-9_-]{5,30}|[A-Za-z0-9_.]{1,30}\/(?:p|reel)\/[A-Za-z0-9_-]{5,30}|share\/(?:(?:p|reel)\/)?[A-Za-z0-9_-]{5,30})\/?(?:\?[^\s#]*)?(?:#[^\s]*)?$/;
 
 export function isXStatusUrl(value: string): boolean {
   return X_STATUS_URL.test(value.trim());
