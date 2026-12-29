@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "run_id": "01a2c269-119b-724e-a611-68026eb03349",
+  "refreshed_at": "2026-12-29T15:28:56.704613728Z",
+  "nudged_at": "2026-12-29T15:13:42.453Z",
+  "title": "Next steps to NGOs booking intro calls",
+  "period": "22–29 December 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 74
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "share-case-studies-on-linkedin",
+      "lane": "reach",
+      "title": "Share your case studies with NGO people on LinkedIn",
+      "status": "open",
+      "why": "Only 8 of 74 visits last week opened your home, work or about page; the other 66 stayed on the AI guide page.",
+      "problem": "Few NGO and impact staff reach your consulting pages",
+      "cause": "Last week's visitors came from AI video posts on X and Instagram, so almost none of them saw your humanitarian work or the Book a call button.",
+      "kind": "change",
+      "source": "connector-picks",
+      "connector": "linkedin",
+      "target": {
+        "metric": "Intro calls booked through the Cal.com link each month",
+        "window_days": 30
+      },
+      "cta": "Share work on LinkedIn",
+      "change": "Post each case study on LinkedIn with a link to its page, so NGO staff can see your work and book.",
+      "message": "Connect LinkedIn and publish posts as me to share my portfolio and new blog articles. Start with posts on my case studies for NGO and impact teams, since only 8 of 74 visits last week opened my home, work or about page. This is step share-case-studies-on-linkedin in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened the home, work or about page",
+      "context": "Visits 2026-12-22 to 2026-12-29: 74, none automated. /ai and /AI 71 page views, / 7, blog 3; 8 visits opened /, /work or /about. Week before: 674 visits, 660 on /ai, 13 on /, 12 on /work. Book a call clicks: 0 last week; 5 visits the week before, all from the footer on /ai. Posts should link to /work case studies and the home page, and must not mention the organisation the user hid from the portfolio. Use the LinkedIn connector; the marketing skill helps pick topics."
+    },
+    {
+      "id": "find-ngo-contacts-for-intro-calls",
+      "lane": "reach",
+      "title": "Write to NGOs that could use a tech consultant",
+      "status": "open",
+      "why": "0 of 74 visits last week clicked a Book a call button.",
+      "problem": "NGOs that could hire you aren't hearing about you yet",
+      "cause": "People only meet the Book a call button once they are on your site, and last week no visitor from an NGO-facing source arrived.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Intro calls booked through the Cal.com link each month",
+        "window_days": 30
+      },
+      "cta": "Find NGOs to write to",
+      "change": "List NGOs and impact teams with field programmes and send each a note inviting an intro call.",
+      "message": "Find NGOs and impact organisations that need frontline data systems and help me write each a short note inviting them to book an intro call, since 0 of 74 visits last week clicked Book a call. Ask me which regions and kinds of programmes to target. This is step find-ngo-contacts-for-intro-calls in .lovable/north-star/next-steps.json.",
+      "journey_step": "Clicked Book a call",
+      "context": "0 Book a call clicks in 74 visits, 2026-12-22 to 2026-12-29. The site lists past work with UNHCR, Global Protection Cluster, Second Tree and Elrha. Use the find-outreach-contacts skill, with the marketing skill for the note. Leave out the organisation the user hid from the portfolio."
+    },
+    {
+      "id": "help-ngos-find-site-on-google",
+      "lane": "reach",
+      "title": "Help NGOs find your site on Google",
+      "status": "open",
+      "problem": "NGO staff searching for a humanitarian tech consultant rarely find you",
+      "cause": "The likely cause is that the site gives search engines no list of its pages, so your case studies and articles are slow to show up in search.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Intro calls booked through the Cal.com link each month",
+        "window_days": 60
+      },
+      "cta": "Help Google find my pages",
+      "change": "Add a page list for search engines and check each page's title and description name your consulting.",
+      "message": "Help NGOs find my site on Google: add a sitemap and check every page's title and description describe my humanitarian tech consulting. This is step help-ngos-find-site-on-google in .lovable/north-star/next-steps.json.",
+      "context": "public/ holds robots.txt (allows all, blocks /archive/) and no sitemap.xml. Custom domain amoo.dev is connected; site.url is the canonical base. Keep /archive/gbv-project-2024 out of the sitemap and unindexed. Use the seo skill."
+    },
+    {
+      "id": "make-frontline-system-video",
+      "lane": "reach",
+      "title": "Add a short video of one of your systems at work",
+      "status": "open",
+      "problem": "NGO visitors only read about your systems, they never see one",
+      "cause": "The home page describes WhatsApp case management and AI voice agents in words, so visitors can't see how one would work for their field teams.",
+      "kind": "feature",
+      "source": "video",
+      "cta": "Make a short video",
+      "change": "Make a short video of one case study in use and put it on the home page, to post on LinkedIn too.",
+      "message": "Make a short video showing one of my frontline systems in use, for my home page and LinkedIn. Ask me which case study to show. This is step make-frontline-system-video in .lovable/north-star/next-steps.json.",
+      "context": "The home page has no video; it has a hero, logo strip, selected work cards, What I do and writing. Use the video-router skill; a video spends credits. Leave out the organisation the user hid from the portfolio and anything from the confidential archive."
+    },
+    {
+      "id": "check-site-for-bugs",
+      "lane": "launch",
+      "title": "Check your site for bugs",
+      "status": "open",
+      "problem": "Your site hasn't had a bug check yet",
+      "cause": "A check looks through the site and lists what is broken, so you can pick what to fix. None has run on this site so far.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check my site for bugs",
+      "change": "Run a bug check over the whole site and get a list of what is broken to choose from.",
+      "message": "Check my site for bugs and list what you find so I can choose what to fix. This is step check-site-for-bugs in .lovable/north-star/next-steps.json.",
+      "context": "QA review never ran; due; 162 files. The site stores anonymous guide download counts in its backend. Use the check-for-bugs skill."
+    }
+  ]
+}
